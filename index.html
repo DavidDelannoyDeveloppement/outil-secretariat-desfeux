@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outil secrétaire Desfeux — V7</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="hero">
+        <h1>Outil secrétariat École de Conduite Desfeux</h1>
+        <p>
+          Version copilote avancée : tu choisis un parcours, une offre, l’agence
+          et l’état réel du dossier. L’outil te donne l’étape logique, les alertes
+          utiles et surtout la prochaine action à faire. Tu peux aussi débrayer
+          en mode manuel si le terrain a déjà avancé plus loin.
+        </p>
+      </header>
+
+      <section class="toolbar">
+        <div class="field">
+          <label for="parcoursSelect">Parcours</label>
+          <select id="parcoursSelect"></select>
+        </div>
+
+        <div class="field">
+          <label for="offreSelect">Offre</label>
+          <select id="offreSelect"></select>
+        </div>
+
+        <div class="field" id="boiteField">
+          <label for="boiteSelect">Boîte de vitesses</label>
+          <select id="boiteSelect">
+            <option value="manuelle">Manuelle</option>
+            <option value="automatique">Automatique</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="agenceSelect">Agence</label>
+          <select id="agenceSelect">
+            <option value="Bayeux">Bayeux</option>
+            <option value="Caumont">Caumont</option>
+            <option value="Villers-Bocage">Villers-Bocage</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="modeSelect">Mode de suivi</label>
+          <select id="modeSelect">
+            <option value="auto">Suggestion auto</option>
+            <option value="manuel">Avancement manuel</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dossierSelect">Dossier</label>
+          <select id="dossierSelect">
+            <option value="incomplet">Incomplet</option>
+            <option value="complet">Complet</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="paiementSelect">Paiement</label>
+          <select id="paiementSelect">
+            <option value="aucun">Aucun</option>
+            <option value="arrhes">Arrhes</option>
+            <option value="total">Total</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="codeSelect">Code</label>
+          <select id="codeSelect">
+            <option value="non_obtenu">Non obtenu</option>
+            <option value="obtenu">Obtenu</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="evaluationSelect">Évaluation initiale</label>
+          <select id="evaluationSelect">
+            <option value="non_faite">Non faite</option>
+            <option value="faite">Faite</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stepSelect">Étape actuelle</label>
+          <select id="stepSelect"></select>
+        </div>
+      </section>
+
+      <section class="viewer">
+        <div class="viewer-header">
+          <h2 id="viewerTitle">Procédure</h2>
+          <p id="viewerIntro"></p>
+        </div>
+
+        <div class="summary">
+          <div class="summary-box">
+            <strong>Parcours</strong>
+            <span id="summaryParcours">—</span>
+          </div>
+
+          <div class="summary-box">
+            <strong>Offre</strong>
+            <span id="summaryOffre">—</span>
+          </div>
+
+          <div class="summary-box">
+            <strong>Boîte</strong>
+            <span id="summaryBoite">—</span>
+          </div>
+
+          <div class="summary-box">
+            <strong>Agence</strong>
+            <span id="summaryAgence">—</span>
+          </div>
+
+          <div class="summary-box">
+            <strong>Étape actuelle</strong>
+            <span id="summaryStep">—</span>
+          </div>
+        </div>
+
+        <div class="steps">
+          <article class="step-card current">
+            <div class="step-top">
+              <div class="step-top-main">
+                <span class="step-badge">★</span>
+                <div>
+                  <h3>Prochaine action</h3>
+                  <p id="nextActionText">—</p>
+                  <div class="chip-list" id="globalAlerts"></div>
+                </div>
+              </div>
+              <span class="step-status">Priorité</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="steps" id="stepsContainer"></div>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
